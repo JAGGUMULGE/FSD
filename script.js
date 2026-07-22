@@ -1,40 +1,18 @@
-console.log("JavaScript is running");
-document.getElementById("regForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+const form = document.getElementById("loginForm");
+const errorMsg = document.getElementById("errorMsg");
 
-    let name = document.getElementById("name").value.trim();
-    let email = document.getElementById("email").value.trim();
-    let password = document.getElementById("password").value;
-    let confirmPassword = document.getElementById("confirmPassword").value;
-    let message = document.getElementById("message");
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    if (name === "" || email === "" || password === "" || confirmPassword === "") {
-        message.style.color = "red";
-        message.textContent = "Please fill all fields";
-        return;
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (username === "" || password === "") {
+        errorMsg.textContent = "All fields are required!";
+    } else if (username === "admin" && password === "12345") {
+        errorMsg.textContent = "";
+        alert("Login Successful");
+    } else {
+        errorMsg.textContent = "Invalid username or password";
     }
-
-    let emailPattern = /^[^]+@[^]+\.[a-z]{2,3}$/;
-
-    if (!email.match(emailPattern)) {
-        message.style.color = "red";
-        message.textContent = "Enter a valid email address";
-        return;
-    }
-
-    if (password.length < 6) {
-        message.style.color = "red";
-        message.textContent = "Password must be at least 6 characters";
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        message.style.color = "red";
-        message.textContent = "Passwords do not match";
-        return;
-    }
-
-    message.style.color = "green";
-    message.textContent = "Registration Successful";
 });
-
